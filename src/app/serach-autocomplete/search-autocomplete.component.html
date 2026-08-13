@@ -1,0 +1,25 @@
+<div class="search-wrapper">
+  <header class="hero">
+    <h1 class="hero-title">Search Products</h1>
+    <p class="hero-subtitle">Find what you need instantly</p>
+  </header>
+
+  <div class="input-area">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange($event)"
+      placeholder="Type to search..."
+      class="search-input"
+    />
+    <div class="spinner" *ngIf="suggestions().length === 0 && searchTerm.length > 0">
+      <div class="loader"></div>
+    </div>
+  </div>
+
+  <ul *ngIf="suggestions().length" class="suggestions">
+    <li *ngFor="let suggestion of suggestions()">
+      {{ suggestion }}
+    </li>
+  </ul>
+</div>
